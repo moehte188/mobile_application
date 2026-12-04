@@ -29,11 +29,11 @@ function playFile(name, delay) {
   }, delay || 0);
 }
 
-// ボタンをクリックしたときだけ「クリック音」を鳴らす
+// ボタンとゴミ箱アイコンをクリックしたときだけ「クリック音」を鳴らす
 // （SweetAlertのダイアログ内のボタンは除外）
 document.addEventListener("click", function (e) {
   const btn = e.target.closest(
-    "button, input[type='button'], input[type='submit']"
+    "button, input[type='button'], input[type='submit'], .trash"
   );
   if (btn && !btn.closest(".swal2-container, .swal-overlay")) {
     playFile("click");
